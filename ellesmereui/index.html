@@ -89,7 +89,9 @@ body{padding-top:var(--hdr,78px);}
 
 /* red body */
 .cs-body{position:relative;background:var(--red);padding:22px 26px 26px;}
-.cs-body.tilt::before{background-image:linear-gradient(rgba(11,12,18,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(11,12,18,.12) 1px,transparent 1px);}
+/* 2px: a tilted 1px line all but fades out on standard desktop screens */
+.cs-body.tilt::before{--ln:2px;background-image:linear-gradient(rgba(11,12,18,.42) var(--ln),transparent var(--ln)),linear-gradient(90deg,rgba(11,12,18,.42) var(--ln),transparent var(--ln));}
+@media(min-resolution:1.5dppx){.cs-body.tilt::before{--ln:1.5px;}}
 .cs-meta{display:flex;justify-content:space-between;gap:20px;margin-bottom:30px;font:800 12px 'BricolageGrotesque',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff;}
 .cs-frame{position:relative;margin:0 14px;}
 .cs-frame .k{position:absolute;width:30px;height:30px;border:0 solid #fff;pointer-events:none;}
@@ -178,7 +180,7 @@ body{padding-top:var(--hdr,78px);}
 
 /* feature clips: one screen per case, the captions below pick the clip */
 .demo{scroll-margin-top:90px;}
-.vs{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;height:min(58vw,800px);padding:22px;background:#0d0c0b;border-radius:2px;}
+.vs{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;height:min(58vw,800px);padding:22px;background:#0b0c12;border-radius:2px;}
 .vs video{display:none;pointer-events:none;width:auto;height:min(100%,var(--h));max-width:100%;object-fit:contain;border-radius:3px;}
 .vs video.on{display:block;}
 .cp{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:24px;margin-top:30px;}
@@ -235,8 +237,8 @@ p.bp-note{margin-bottom:110px;padding-right:min(30%,400px);font:500 14px/1.55 'B
         <div class="cs-frame">
           <i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i>
           <div class="cs-screen"><div class="vs">
-            <video class="on" src="../assets/ellesmereui/bags-move.mp4" poster="../assets/ellesmereui/bags-move.webp" width="1036" height="754" style="--h:754px" muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" preload="none" aria-label="Move and group. Drag categories into any order, or drop one on another to group them. The bag updates right away."></video>
-            <video src="../assets/ellesmereui/bags-new.mp4" poster="../assets/ellesmereui/bags-new.webp" width="1036" height="754" style="--h:754px" muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" preload="none" aria-label="Make a new category. Name it, pick an icon, then drag items from the bag straight into it."></video>
+            <video class="on" src="../assets/ellesmereui/bags-move.mp4" poster="../assets/ellesmereui/bags-move.webp" width="1036" height="754" style="--h:754px" muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" preload="none" aria-label="Moving and grouping. I wanted a way to make organizing a complex bag more fun, so I re-implemented the dragging and grouping that was already present in the sidebar, into a fully customizable menu."></video>
+            <video src="../assets/ellesmereui/bags-new.mp4" poster="../assets/ellesmereui/bags-new.webp" width="1036" height="754" style="--h:754px" muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" preload="none" aria-label="Custom Category. Name, sort, and customize a category. Players can also drag their items into the groups for easy whitelisting."></video>
           </div></div>
         </div>
         <div class="cs-dash" aria-hidden="true"></div>
@@ -247,8 +249,8 @@ p.bp-note{margin-bottom:110px;padding-right:min(30%,400px);font:500 14px/1.55 'B
       </div>
     </div>
     <div class="cp">
-      <button type="button" aria-pressed="true"><b>Move and group</b>Drag categories into any order, or drop one on another to group them. The bag updates right away.</button>
-      <button type="button" aria-pressed="false"><b>Make a new category</b>Name it, pick an icon, then drag items from the bag straight into it.</button>
+      <button type="button" aria-pressed="true"><b>Moving and grouping</b>I wanted a way to make organizing a complex bag more fun, so I re-implemented the dragging and grouping that was already present in the sidebar, into a fully customizable menu.</button>
+      <button type="button" aria-pressed="false"><b>Custom Category</b>Name, sort, and customize a category. Players can also drag their items into the groups for easy whitelisting.</button>
     </div>
   </section>
 
@@ -263,11 +265,11 @@ p.bp-note{margin-bottom:110px;padding-right:min(30%,400px);font:500 14px/1.55 'B
         <div class="cs-frame">
           <i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i>
           <div class="cs-screen"><div class="vs">
-            <video class="on" src="../assets/ellesmereui/finder-filter.mp4" poster="../assets/ellesmereui/finder-filter.webp" width="732" height="556" style="--h:556px" muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" preload="none" aria-label="Filter the list. Pick dungeons from the squares, then narrow it down by difficulty or open roles."></video>
-            <video src="../assets/ellesmereui/finder-expression.mp4" poster="../assets/ellesmereui/finder-expression.webp" width="732" height="556" style="--h:556px" muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" preload="none" aria-label="Write your own filter. Click words or type them to build a rule. It gets checked as you write."></video>
-            <video src="../assets/ellesmereui/finder-sort.mp4" poster="../assets/ellesmereui/finder-sort.webp" width="732" height="556" style="--h:556px" muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" preload="none" aria-label="Sort the results. Put the highest or lowest scores first, or sort by group size."></video>
-            <video src="../assets/ellesmereui/finder-display.mp4" poster="../assets/ellesmereui/finder-display.webp" width="1000" height="736" style="--h:736px" muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" preload="none" aria-label="Change the look. Set the row height and how your applications stand out, with a live preview."></video>
-            <video src="../assets/ellesmereui/forever-whisper.mp4" poster="../assets/ellesmereui/forever-whisper.webp" width="662" height="1042" style="--h:1042px" muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" preload="none" aria-label="WoW Forever version. Message a group right from the list, then accept the invite when it comes."></video>
+            <video class="on" src="../assets/ellesmereui/finder-filter.mp4" poster="../assets/ellesmereui/finder-filter.webp" width="732" height="556" style="--h:556px" muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" preload="none" aria-label="Results Filtering. You can sort by dungeon, party fit, playstyle, and more."></video>
+            <video src="../assets/ellesmereui/finder-expression.mp4" poster="../assets/ellesmereui/finder-expression.webp" width="732" height="556" style="--h:556px" muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" preload="none" aria-label="Expression Filtering. Click or type expressions like you would a logic statement."></video>
+            <video src="../assets/ellesmereui/finder-sort.mp4" poster="../assets/ellesmereui/finder-sort.webp" width="732" height="556" style="--h:556px" muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" preload="none" aria-label="Sorting. Highest to lowest scores, as well as group size."></video>
+            <video src="../assets/ellesmereui/finder-display.mp4" poster="../assets/ellesmereui/finder-display.webp" width="1000" height="736" style="--h:736px" muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" preload="none" aria-label="Appearance Customization. Row height, text size, and highlights as well as a live preview."></video>
+            <video src="../assets/ellesmereui/forever-whisper.mp4" poster="../assets/ellesmereui/forever-whisper.webp" width="662" height="1042" style="--h:1042px" muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" preload="none" aria-label="WoW Forever. Ease of grouping features for the WoW Forever client as well."></video>
           </div></div>
         </div>
         <div class="cs-dash" aria-hidden="true"></div>
@@ -278,11 +280,11 @@ p.bp-note{margin-bottom:110px;padding-right:min(30%,400px);font:500 14px/1.55 'B
       </div>
     </div>
     <div class="cp">
-      <button type="button" aria-pressed="true"><b>Filter the list</b>Pick dungeons from the squares, then narrow it down by difficulty or open roles.</button>
-      <button type="button" aria-pressed="false"><b>Write your own filter</b>Click words or type them to build a rule. It gets checked as you write.</button>
-      <button type="button" aria-pressed="false"><b>Sort the results</b>Put the highest or lowest scores first, or sort by group size.</button>
-      <button type="button" aria-pressed="false"><b>Change the look</b>Set the row height and how your applications stand out, with a live preview.</button>
-      <button type="button" aria-pressed="false"><b>WoW Forever version</b>Message a group right from the list, then accept the invite when it comes.</button>
+      <button type="button" aria-pressed="true"><b>Results Filtering</b>You can sort by dungeon, party fit, playstyle, and more.</button>
+      <button type="button" aria-pressed="false"><b>Expression Filtering</b>Click or type expressions like you would a logic statement.</button>
+      <button type="button" aria-pressed="false"><b>Sorting</b>Highest to lowest scores, as well as group size.</button>
+      <button type="button" aria-pressed="false"><b>Appearance Customization</b>Row height, text size, and highlights as well as a live preview.</button>
+      <button type="button" aria-pressed="false"><b>WoW Forever</b>Ease of grouping features for the WoW Forever client as well.</button>
     </div>
   </section>
 
