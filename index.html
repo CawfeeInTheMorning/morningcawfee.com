@@ -556,7 +556,9 @@ html{scroll-padding-top:var(--hdr,78px);}
 #mcn #work h2 em{font-style:normal;color:#1f3cff;}
 #mcn #work h2 i{font-style:normal;color:#e01b1b;font-size:.6em;vertical-align:.21em;margin:0 .06em;}
 #mcn #work .head .mini{font:800 11px 'BricolageGrotesque',sans-serif;letter-spacing:.14em;color:#fff;opacity:.7;padding-bottom:6px;}
-#mcn #cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+#mcn #cards{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
+@media(max-width:1150px){#mcn #cards{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:600px){#mcn #cards{grid-template-columns:1fr 1fr!important;}}
 #mcn .card{position:relative;display:flex;flex-direction:column;text-decoration:none;color:#0b0c12;background:#f19541;border-radius:8px;overflow:hidden;padding:14px;transition:transform .25s ease,box-shadow .25s ease;
   background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:30px 30px;background-position:-2px -2px;}
 #mcn a.card:hover{transform:translateY(-6px);box-shadow:0 8px 0 #e01b1b;}
@@ -619,7 +621,7 @@ html{scroll-padding-top:var(--hdr,78px);}
 
 @media(max-width:900px){
   #mcn #header{flex-direction:column;gap:10px;padding-block:12px;}#mcn #header .grad{display:none;}#mcn #header nav{gap:14px;flex-wrap:wrap;justify-content:center;margin-left:0;}
-  #mcn #cards{grid-template-columns:1fr 1fr;}
+  #mcn #cards{grid-template-columns:repeat(3,1fr);}
   #mcn #band{padding:26px 20px 14px;}
   #mcn #band .huge b{font-size:18vw;}
   #mcn #show .bar{flex-direction:column;align-items:flex-start;gap:6px;}
@@ -1005,12 +1007,13 @@ document.addEventListener("DOMContentLoaded",function(){
   </section>
 
   <section id="work">
-    <div class="head"><h2>Recent<i>✦</i><em>Work</em></h2><span class="mini">ARCHIVE · VOL. 01 — 04</span></div>
+    <div class="head"><h2>Recent<i>✦</i><em>Work</em></h2><span class="mini">ARCHIVE · VOL. 01 — 05</span></div>
     <div id="cards">
       <a class="card" href="./curiosity/"><div class="top"><span class="vol"><b>VOL.</b><b>01</b></span><span>Website</span></div><div class="pic"><img src="./assets/preview/thumbnail-curiosity.png" alt=""><span class="big">01</span></div><div class="bot"><div><b>Curiosity Shop</b><i>website design</i></div><span class="go">→</span></div></a>
       <a class="card" href="#mc-work"><div class="top"><span class="vol"><b>VOL.</b><b>02</b></span><span>Poster</span></div><div class="pic"><img src="./assets/posters/cotton-poster.png" alt=""><span class="big">02</span></div><div class="bot"><div><b>Cottontail</b><i>poster design</i></div><span class="go">→</span></div></a>
       <a class="card" href="./deathslam/"><div class="top"><span class="vol"><b>VOL.</b><b>03</b></span><span>Event</span></div><div class="pic"><img src="./assets/deathslam/thumb-grand-finals.webp" alt=""><span class="big">03</span><span class="stamp">NEW</span></div><div class="bot"><div><b>Death Slam</b><i>event graphics</i></div><span class="go">→</span></div></a>
       <a class="card" href="./ellesmereui/"><div class="top"><span class="vol"><b>VOL.</b><b>04</b></span><span>Addon</span></div><div class="pic"><img src="./assets/ellesmereui/thumb.webp" alt=""><span class="big">04</span><span class="stamp">NEW</span></div><div class="bot"><div><b>Ellesmere<wbr>UI</b><i>interface design</i></div><span class="go">→</span></div></a>
+      <a class="card" href="./stipple/"><div class="top"><span class="vol"><b>VOL.</b><b>05</b></span><span>Extension</span></div><div class="pic"><img src="./assets/stipple/thumb.webp" alt=""><span class="big">05</span><span class="stamp">NEW</span></div><div class="bot"><div><b style="text-transform:none">stipple</b><i>chrome extension</i></div><span class="go">→</span></div></a>
     </div>
   </section>
 </div>
