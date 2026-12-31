@@ -193,14 +193,14 @@ body{padding-top:var(--hdr,78px);}
 <body>
 <header id="header">
     <a class="brand" href="/"><img src="../assets/icons/icon-red.png" alt=""><b>MORNINGCAWFEE</b></a>
-    <nav><div class="dd"><a href="/#mc-work" class="ddt">My Work<img src="../assets/symbols/three-lines.svg" alt=""></a><div class="ddm mc-nav-dropdown"><a href="/?folder=othergraphics#mc-work"><span>Other Graphics</span></a><a href="/?folder=businesscards#mc-work"><span>Business Cards</span></a><a href="/?folder=branding#mc-work"><span>Branding</span></a><a href="/?folder=uiux#mc-work"><span>UI/UX</span></a><a href="/?folder=overlays#mc-work"><span>Overlays</span></a><a href="/?folder=posters#mc-work"><span>Posters</span></a><a href="/?folder=banners#mc-work"><span>Banners</span></a><a href="/?folder=logos#mc-work"><span>Logos</span></a></div></div><a href="/#hero">About</a><a href="/#mc-clients">Clients</a><a href="/charref/">Character Ref</a><a href="#footer">Contact</a></nav>
+    <nav><div class="dd"><a href="/#mc-work" class="ddt">My Work<img src="../assets/symbols/three-lines.svg" alt=""></a><div class="ddm mc-nav-dropdown"><a href="/?folder=othergraphics#mc-work"><span>Other Graphics</span></a><a href="/?folder=businesscards#mc-work"><span>Business Cards</span></a><a href="/?folder=branding#mc-work"><span>Branding</span></a><a href="/?folder=uiux#mc-work"><span>UI/UX</span></a><a href="/?folder=overlays#mc-work"><span>Overlays</span></a><a href="/?folder=posters#mc-work"><span>Posters</span></a><a href="/?folder=banners#mc-work"><span>Banners</span></a><a href="/?folder=logos#mc-work"><span>Logos</span></a></div></div><div class="dd"><a href="/#work" class="ddt">Projects<img src="../assets/symbols/three-lines.svg" alt=""></a><div class="ddm"><a href="/curiosity/"><span>Curiosity Shop</span></a><a href="/deathslam/"><span>Death Slam</span></a><a href="/ellesmereui/"><span>EllesmereUI</span></a><a href="/stipple/"><span>stipple</span></a></div></div><a href="/#hero">About</a><a href="/#mc-clients">Clients</a><a href="/charref/">Character Ref</a><a href="#footer">Contact</a></nav>
     <span class="grad"></span>
   </header>
 
 <main>
   <section id="cs-intro" class="wrap">
     <div id="cs-band" class="tilt">
-      <div class="top"><span class="vol"><b>VOL.</b><b>05</b></span></div>
+      <div class="top"><span class="vol"><b>VOL.</b><b>04</b></span></div>
       <div class="foot">
         <p>I made <a href="https://github.com/CawfeeInTheMorning/stipple" target="_blank" rel="noopener">stipple</a>, a Chrome extension that puts a download button on images and videos, and always saves the original file instead of the shrunken preview. It works on art and social sites like pixiv, ArtStation, Bluesky and X. The look comes from stippling and dithering: hard pixels, square corners and no gradients.</p>
         <div class="cta">
@@ -333,9 +333,14 @@ body{padding-top:var(--hdr,78px);}
   size();line();
   if(window.ResizeObserver) new ResizeObserver(size).observe(hd); else window.addEventListener('resize',size);
   window.addEventListener('scroll',line,{passive:true});
-  var dd=hd.querySelector('.dd'),t=dd.querySelector('.ddt');
-  t.addEventListener('click',function(e){if(matchMedia('(hover:none)').matches){e.preventDefault();dd.classList.toggle('open');}});
-  document.addEventListener('click',function(e){if(!dd.contains(e.target))dd.classList.remove('open');});
+  var dds=[].slice.call(hd.querySelectorAll('.dd'));
+  dds.forEach(function(dd){dd.querySelector('.ddt').addEventListener('click',function(e){
+    if(!matchMedia('(hover:none)').matches) return;
+    e.preventDefault();
+    dds.forEach(function(o){if(o!==dd)o.classList.remove('open');});
+    dd.classList.toggle('open');
+  });});
+  document.addEventListener('click',function(e){dds.forEach(function(dd){if(!dd.contains(e.target))dd.classList.remove('open');});});
 })();
 </script>
 <script>
