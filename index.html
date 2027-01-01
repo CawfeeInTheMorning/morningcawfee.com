@@ -44,7 +44,7 @@
  * paper: oklch(8% 0.008 275) · accent: oklch(58% 0.21 28) · display: BricolageGrotesque · body: BricolageGrotesque · hero: kept · nav: kept · footer: kept · signature: kept, the royal-blue poster band with the character breaking out of it
  * axes: dark/grotesk-heavy/chromatic-blue · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R3 V3 · weakest: R, the page keeps its moving grids, marquees and card zooms because they are the brand; cut the glass header, the tracked-caps labels and the template punctuation instead */
-/* Hallmark · waive 38iii · the hero's white Designer is the signature and now appears once on the page, in the hero h1; every other head is one color · the blue poster band with the two-color headline is the portfolio's own mark, shared with its other pages */
+/* Hallmark · waive 38iii · the owner asked to keep the two-color heads: a blue or white second word and a red sparkle in every section head · it is this portfolio's own mark, shared with its other pages */
 /* Hallmark · dismissed 11 · the logo wall and work cards zoom their artwork on hover on purpose: they are the portfolio's pieces, and the container has no other feedback */
 /* Hallmark · dismissed 10b · the client strip spreads its neighbours when a card grows on hover; moving that to transform would let the grown card overlap the next one */
 /* Hallmark · dismissed 40 · the only text on the royal blue is large (the h1, the 19px bold intro, 15px-plus heavy buttons now light on red), which passes 3:1; .ps-work .ps-canvas belongs to an unused Photoshop mock that is not in the markup */
@@ -643,7 +643,7 @@ html{scroll-padding-top:var(--hdr,78px);}
 #mcn #band h1{font:800 clamp(44px,6.4vw,104px)/.85 var(--font-display);letter-spacing:-.06em;text-transform:uppercase;}
 #mcn #band #bandChar{position:absolute;z-index:2;right:-38px;bottom:-14px;height:min(100%,420px,34vw);width:auto;pointer-events:none;}
 #mcn #band .row,#mcn #band .huge{z-index:2;}
-#mcn #band h1 i{font-style:normal;color:inherit;}
+#mcn #band h1 i{font-style:normal;color:var(--c-red);}
 #mcn #band .huge b.slot{height:.78em;flex:1;}
 #mcn #band h1 em{font-style:normal;color:var(--c-white);}
 #mcn #band .huge{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-top:8px;}
@@ -666,8 +666,8 @@ html{scroll-padding-top:var(--hdr,78px);}
 #mcn #work{margin-top:60px;}
 #mcn #work .head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-bottom:16px;margin-bottom:20px;border-bottom:3px solid var(--c-blue);}
 #mcn #work h2{font:800 clamp(48px,6.4vw,104px)/.85 var(--font-display);letter-spacing:-.06em;text-transform:uppercase;color:var(--c-white);}
-#mcn #work h2 em{font-style:normal;color:inherit;}
-#mcn #work h2 i{font-style:normal;color:inherit;font-size:.6em;vertical-align:.21em;margin:0 .06em;}
+#mcn #work h2 em{font-style:normal;color:var(--c-blue);}
+#mcn #work h2 i{font-style:normal;color:var(--c-red);font-size:.6em;vertical-align:.21em;margin:0 .06em;}
 #mcn #work .head .mini{font:800 13px var(--font-display);letter-spacing:normal;color:var(--c-white);opacity:.7;padding-bottom:8px;}
 #mcn #cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
 #mcn .card{position:relative;display:flex;flex-direction:column;text-decoration:none;color:var(--c-ink);background:var(--c-orange);border-radius:8px;overflow:hidden;padding:16px;transition:transform .25s ease,box-shadow .25s ease;
@@ -706,8 +706,8 @@ html{scroll-padding-top:var(--hdr,78px);}
 #mcn #show>*{position:relative;}
 #mcn #show .bar{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:32px max(var(--gut),calc((100% - 1320px)/2)) 16px;margin-bottom:24px;border-bottom:3px solid var(--c-ink);}
 #mcn #show h2{font:800 clamp(40px,5vw,84px)/.85 var(--font-display);letter-spacing:-.06em;text-transform:uppercase;color:var(--c-ink-on-blue);}
-#mcn #show h2 em{font-style:normal;color:inherit;}
-#mcn #show h2 i{font-style:normal;color:inherit;font-size:.6em;vertical-align:.21em;margin:0 .06em;}
+#mcn #show h2 em{font-style:normal;color:var(--c-white);}
+#mcn #show h2 i{font-style:normal;color:var(--c-red);font-size:.6em;vertical-align:.21em;margin:0 .06em;}
 #mcn #show .lede{margin:-8px max(var(--gut),calc((100% - 1320px)/2)) 24px;max-width:900px;font:800 clamp(22px,2.4vw,34px)/1.15 var(--font-display);letter-spacing:-.03em;color:var(--c-ink-on-blue);}
 #mcn #show .lede em{font-style:normal;color:var(--c-white);}
 #mcn #show .bar span{font:800 13px var(--font-display);letter-spacing:normal;color:var(--c-white);padding-bottom:8px;white-space:nowrap;}
@@ -792,8 +792,8 @@ body{caret-color:var(--c-red);}
 #mc-work-folder{margin:40px auto;}
 #mc-work-header{align-items:flex-end;gap:20px;padding-bottom:16px;border-bottom:3px solid var(--c-ink);}
 #mc-work-header h2{font:800 clamp(48px,6.4vw,104px)/.85 var(--font-display);letter-spacing:-.06em;text-transform:uppercase;color:var(--c-ink-on-blue);}
-#mc-work-header h2 em{font-style:normal;color:inherit;}
-#mc-work-header h2 i{font-style:normal;color:inherit;font-size:.6em;vertical-align:.21em;margin:0 .06em;}
+#mc-work-header h2 em{font-style:normal;color:var(--c-white);}
+#mc-work-header h2 i{font-style:normal;color:var(--c-red);font-size:.6em;vertical-align:.21em;margin:0 .06em;}
 #mc-work-desc{align-self:flex-start;max-width:860px;font:800 19px/1.45 var(--font-display);color:var(--c-ink-on-blue);}
 /* tab hitboxes: only the painted tab shape and the folder body catch the mouse,
    so the empty strip beside a tab hovers the folder you can actually see there */
@@ -837,8 +837,8 @@ body{caret-color:var(--c-red);}
 #mc-clients{padding-block:60px;}
 #mc-clients .cl-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;width:min(1320px,calc(100% - 48px));margin:0 auto;padding-bottom:16px;border-bottom:3px solid var(--c-blue);}
 #mc-clients .cl-head h2{font:800 clamp(48px,6.4vw,104px)/.85 var(--font-display);letter-spacing:-.06em;text-transform:uppercase;color:var(--c-white);margin:0;}
-#mc-clients .cl-head h2 em{font-style:normal;color:inherit;}
-#mc-clients .cl-head h2 i{font-style:normal;color:inherit;font-size:.6em;vertical-align:.21em;margin:0 .06em;}
+#mc-clients .cl-head h2 em{font-style:normal;color:var(--c-blue);}
+#mc-clients .cl-head h2 i{font-style:normal;color:var(--c-red);font-size:.6em;vertical-align:.21em;margin:0 .06em;}
 #mc-clients .cl-lede{width:min(1320px,calc(100% - 48px));margin:20px auto 0;font:800 clamp(22px,2.4vw,34px)/1.15 var(--font-display);letter-spacing:-.03em;color:var(--c-white);}
 #mc-clients .cl-lede em{font-style:normal;color:var(--c-blue);}
 #mc-clients .mc-notable-wrap{padding-block:40px;}
